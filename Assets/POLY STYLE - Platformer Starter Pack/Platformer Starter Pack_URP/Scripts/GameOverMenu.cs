@@ -11,6 +11,12 @@ public class GameOverMenu : MonoBehaviour
         SceneManager.LoadScene(gameSceneName);
     }
 
+    public void MainMenu()
+    {
+        Time.timeScale = 1f;
+        SceneManager.LoadScene("MainMenu");
+    }
+
     public void QuitGame()
     {
         Debug.Log("Game Quit");

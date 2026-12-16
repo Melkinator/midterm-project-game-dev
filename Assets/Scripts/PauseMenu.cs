@@ -59,6 +59,16 @@ public class PauseMenu : MonoBehaviour
         );
     }
 
+    public void MainMenu()
+    {
+        Time.timeScale = 1f;
+
+        SceneManager.LoadScene(
+            SceneManager.GetActiveScene().buildIndex - 1
+        );
+    }
+
+
     public void Exit()
     {
         Time.timeScale = 1f;
