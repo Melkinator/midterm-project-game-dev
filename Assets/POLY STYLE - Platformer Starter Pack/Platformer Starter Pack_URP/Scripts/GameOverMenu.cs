@@ -3,12 +3,12 @@ using UnityEngine.SceneManagement;
 
 public class GameOverMenu : MonoBehaviour
 {
-    [SerializeField] private string gameSceneName = "DemoScene";
+    public static string lastPlayedScene = "DemoScene";
 
     public void RestartGame()
     {
         Time.timeScale = 1f;
-        SceneManager.LoadScene(gameSceneName);
+        SceneManager.LoadScene(lastPlayedScene);
     }
 
     public void MainMenu()
