@@ -10,7 +10,7 @@ public class MainMenu : MonoBehaviour
 
     public void PlayMap2()
     {
-        SceneManager.LoadScene("Map 2");
+        SceneManager.LoadScene("Level2");
     }
 
     public void QuitGame()
