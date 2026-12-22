@@ -29,6 +29,7 @@ public class PlayerDeath : MonoBehaviour
         Cursor.visible = true;
         Cursor.lockState = CursorLockMode.None;
 
+        GameOverMenu.lastPlayedScene = SceneManager.GetActiveScene().name;
         SceneManager.LoadScene(gameOverSceneName);
     }
 }

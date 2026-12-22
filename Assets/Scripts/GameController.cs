@@ -11,6 +11,10 @@ public class GameController : MonoBehaviour
     [SerializeField] private GameObject winPanel;
     [SerializeField] private TMP_Text finalTimeText;
 
+    [Header("Level Management")]
+    [SerializeField] private int currentLevel = 1;
+    [SerializeField] private int totalLevels = 2;
+
     private float elapsedTime = 0f;
 
     private bool timerStarted = false;
@@ -92,9 +96,31 @@ public class GameController : MonoBehaviour
     public void RestartGame()
     {
         Time.timeScale = 1f;
-        SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex);
+        SceneManager.LoadScene(SceneManager.GetActiveScene().name);
     }
 
+    public void NextLevel()
+    {
+        Time.timeScale = 1f;
+
+        if (currentLevel < totalLevels)
+        {
+            currentLevel++;
+
+            SceneManager.LoadScene("Level" + currentLevel);
+        }
+        else
+        {
+            SceneManager.LoadScene("MainMenu");
+        }
+    }
+
+    public void MainMenu()
+    {
+        Time.timeScale = 1f;
+
+        SceneManager.LoadScene("MainMenu");
+    }
     public void QuitGame()
     {
         Time.timeScale = 1f;
