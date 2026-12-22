@@ -30,6 +30,7 @@ public class PlayerController : MonoBehaviour
     private bool isDashing;
 
     private float nextDashTime;
+    private float knockbackEndTime;
 
     void Awake()
     {
@@ -58,9 +59,18 @@ public class PlayerController : MonoBehaviour
 
     void FixedUpdate()
     {
-        if (!isDashing)
+        if (!isDashing && Time.time >= knockbackEndTime)
         {
             HandleMovement();
+        }
+    }
+
+    public void ApplyKnockback(Vector3 velocity, float duration = 0.35f)
+    {
+        knockbackEndTime = Time.time + duration;
+        if (rb != null)
+        {
+            rb.linearVelocity = velocity;
         }
     }
 
