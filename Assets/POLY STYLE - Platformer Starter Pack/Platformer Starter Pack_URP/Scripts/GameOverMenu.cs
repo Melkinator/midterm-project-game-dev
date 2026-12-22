@@ -3,7 +3,7 @@ using UnityEngine.SceneManagement;
 
 public class GameOverMenu : MonoBehaviour
 {
-    public static string lastPlayedScene = "DemoScene";
+    public static string lastPlayedScene = "Level1";
 
     public void RestartGame()
     {

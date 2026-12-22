@@ -2288,6 +2288,10 @@ MonoBehaviour:
   moveSpeed: 0.6
   spinSpeed: {x: -360, y: 0, z: 0}
   reverseSpinOnReturn: 1
+  followGround: 0
+  surfaceOffset: 0.5
+  groundCheckHeight: 3
+  groundCheckDistance: 10
 --- !u!54 &776117313
 Rigidbody:
   m_ObjectHideFlags: 0
@@ -4287,6 +4291,10 @@ MonoBehaviour:
   moveSpeed: 0.6
   spinSpeed: {x: 360, y: 0, z: 0}
   reverseSpinOnReturn: 1
+  followGround: 0
+  surfaceOffset: 0.5
+  groundCheckHeight: 3
+  groundCheckDistance: 10
 --- !u!54 &1495219543
 Rigidbody:
   m_ObjectHideFlags: 0
@@ -4807,6 +4815,10 @@ MonoBehaviour:
   moveSpeed: 0.6
   spinSpeed: {x: 360, y: 0, z: 0}
   reverseSpinOnReturn: 1
+  followGround: 0
+  surfaceOffset: 0.5
+  groundCheckHeight: 3
+  groundCheckDistance: 10
 --- !u!54 &1676557430
 Rigidbody:
   m_ObjectHideFlags: 0
@@ -5681,6 +5693,10 @@ MonoBehaviour:
   moveSpeed: 0.6
   spinSpeed: {x: -360, y: 0, z: 0}
   reverseSpinOnReturn: 1
+  followGround: 0
+  surfaceOffset: 0.5
+  groundCheckHeight: 3
+  groundCheckDistance: 10
 --- !u!54 &1978097229
 Rigidbody:
   m_ObjectHideFlags: 0
@@ -7024,15 +7040,15 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8636262935074021525, guid: 74e8e1c76d258bc4c9f071738ea495aa, type: 3}
       propertyPath: m_LocalPosition.x
-      value: -38.43
+      value: -40.58782
       objectReference: {fileID: 0}
     - target: {fileID: 8636262935074021525, guid: 74e8e1c76d258bc4c9f071738ea495aa, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 3.97
+      value: 5.2159805
       objectReference: {fileID: 0}
     - target: {fileID: 8636262935074021525, guid: 74e8e1c76d258bc4c9f071738ea495aa, type: 3}
       propertyPath: m_LocalPosition.z
-      value: 9.39
+      value: 9.399187
       objectReference: {fileID: 0}
     - target: {fileID: 8672872190289512975, guid: 74e8e1c76d258bc4c9f071738ea495aa, type: 3}
       propertyPath: m_TagString
@@ -7298,10 +7314,14 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 54894e2449e44b34597e9f750c4bb8f9, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::RollBackAndForth
-  moveOffset: {x: 5, y: 3, z: 0}
-  moveSpeed: 1.5
-  spinSpeed: {x: 0, y: 0, z: 360}
+  moveOffset: {x: 3.8138542, y: -2.2495198, z: -0.016584396}
+  moveSpeed: 1.6
+  spinSpeed: {x: -0.000067551155, y: 3.0072515, z: -407.90762}
   reverseSpinOnReturn: 1
+  followGround: 1
+  surfaceOffset: 0.49754745
+  groundCheckHeight: 3
+  groundCheckDistance: 10
 --- !u!64 &2504031411408720027
 MeshCollider:
   m_ObjectHideFlags: 0
