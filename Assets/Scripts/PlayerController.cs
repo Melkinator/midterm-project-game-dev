@@ -23,7 +23,12 @@ public class PlayerController : MonoBehaviour
     [Header("Camera")]
     [SerializeField] private Transform cameraTransform;
 
+    private static readonly int SpeedParameter = Animator.StringToHash("Speed");
+    private static readonly int GroundedParameter = Animator.StringToHash("Grounded");
+    private static readonly int JumpParameter = Animator.StringToHash("Jump");
+
     private Rigidbody rb;
+    private Animator animator;
 
     private Vector2 moveInput;
     private bool isGrounded;
@@ -35,6 +40,7 @@ public class PlayerController : MonoBehaviour
     void Awake()
     {
         rb = GetComponent<Rigidbody>();
+        animator = GetComponentInChildren<Animator>();
     }
 
     void Start()
@@ -55,6 +61,7 @@ public class PlayerController : MonoBehaviour
         HandleJump();
         HandleDashInput();
         HandleRotation();
+        UpdateAnimation();
     }
 
     void FixedUpdate()
@@ -144,7 +151,27 @@ public class PlayerController : MonoBehaviour
                 Vector3.up * jumpForce,
                 ForceMode.Impulse
             );
+
+            if (animator != null)
+            {
+                animator.SetTrigger(JumpParameter);
+            }
         }
+    }
+
+    private void UpdateAnimation()
+    {
+        if (animator == null)
+        {
+            return;
+        }
+
+        Vector3 horizontalVelocity = rb.linearVelocity;
+        horizontalVelocity.y = 0f;
+        float speed = moveSpeed > 0f ? horizontalVelocity.magnitude / moveSpeed : 0f;
+
+        animator.SetFloat(SpeedParameter, speed);
+        animator.SetBool(GroundedParameter, isGrounded);
     }
 
     private void HandleDashInput()
