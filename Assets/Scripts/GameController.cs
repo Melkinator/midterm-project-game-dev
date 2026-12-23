@@ -57,10 +57,24 @@ public class GameController : MonoBehaviour
         }
     }
 
+    private void UnlockNextLevel()
+    {
+        int unlockedLevel = PlayerPrefs.GetInt("UnlockedLevel", 1);
+
+        if (currentLevel >= unlockedLevel)
+        {
+            PlayerPrefs.SetInt("UnlockedLevel", currentLevel + 1);
+            PlayerPrefs.Save();
+        }
+    }
+
+
     private void FinishGame()
     {
         gameFinished = true;
         timerStarted = false;
+
+        UnlockNextLevel();
 
         // Display final time
         string finalTime = FormatTime(elapsedTime);

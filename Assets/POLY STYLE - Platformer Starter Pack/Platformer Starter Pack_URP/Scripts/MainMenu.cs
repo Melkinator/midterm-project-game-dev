@@ -3,14 +3,23 @@ using UnityEngine.SceneManagement;
 
 public class MainMenu : MonoBehaviour
 {
+    [SerializeField] private GameObject mainMenuPanel;
+    [SerializeField] private GameObject levelSelectPanel;
     public void PlayGame()
     {
         SceneManager.LoadScene("Level1");
     }
 
-    public void PlayMap2()
+    public void SelectLevel()
     {
-        SceneManager.LoadScene("Level2");
+        mainMenuPanel.SetActive(false);
+        levelSelectPanel.SetActive(true);
+    }
+
+    public void BackToMainMenu()
+    {
+        levelSelectPanel.SetActive(false);
+        mainMenuPanel.SetActive(true);
     }
 
     public void QuitGame()
