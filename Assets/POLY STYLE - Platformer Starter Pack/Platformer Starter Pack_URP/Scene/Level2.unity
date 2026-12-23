@@ -1780,7 +1780,7 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: -7923764110535651215, guid: d25bc0ad283466347829bedc1954a4f5, type: 3}
       propertyPath: m_Controller
-      value:
+      value: 
       objectReference: {fileID: 9100000, guid: 929efc1c56ae4a545b3ffd467068cba6, type: 2}
     - target: {fileID: -3717114202187975224, guid: d25bc0ad283466347829bedc1954a4f5, type: 3}
       propertyPath: m_LocalScale.x
@@ -2124,7 +2124,7 @@ MonoBehaviour:
   winPanel: {fileID: 545596832}
   finalTimeText: {fileID: 1697848854}
   currentLevel: 2
-  totalLevels: 2
+  totalLevels: 3
 --- !u!1001 &720885346
 PrefabInstance:
   m_ObjectHideFlags: 0

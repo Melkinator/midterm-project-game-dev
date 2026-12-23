@@ -20,6 +20,11 @@ public class PlayerController : MonoBehaviour
     [SerializeField] private float groundCheckDistance = 1.1f;
     [SerializeField] private LayerMask groundLayer;
 
+    [Header("Ice Sliding")]
+    [SerializeField] private float iceAcceleration = 1.6f;
+    [SerializeField] private float iceCoastDrag = 0.42f;
+    [SerializeField] private float iceMaxSpeedMultiplier = 1.35f;
+
     [Header("Camera")]
     [SerializeField] private Transform cameraTransform;
 
@@ -32,6 +37,7 @@ public class PlayerController : MonoBehaviour
 
     private Vector2 moveInput;
     private bool isGrounded;
+    private bool isOnIce;
     private bool isDashing;
 
     private float nextDashTime;
@@ -102,6 +108,21 @@ public class PlayerController : MonoBehaviour
     {
         Vector3 movement = GetCameraDirection();
 
+        if (isOnIce)
+        {
+            Vector3 currentHoriz = new Vector3(rb.linearVelocity.x, 0f, rb.linearVelocity.z);
+            Vector3 targetHoriz = movement * (moveSpeed * iceMaxSpeedMultiplier);
+            float blendRate = movement.sqrMagnitude > 0.01f ? iceAcceleration : iceCoastDrag;
+            Vector3 nextHoriz = Vector3.Lerp(currentHoriz, targetHoriz, blendRate * Time.fixedDeltaTime);
+
+            rb.linearVelocity = new Vector3(
+                nextHoriz.x,
+                rb.linearVelocity.y,
+                nextHoriz.z
+            );
+            return;
+        }
+
         rb.linearVelocity = new Vector3(
             movement.x * moveSpeed,
             rb.linearVelocity.y,
@@ -129,12 +150,22 @@ public class PlayerController : MonoBehaviour
 
     private void CheckGround()
     {
-        isGrounded = Physics.Raycast(
+        if (Physics.Raycast(
             transform.position,
             Vector3.down,
+            out RaycastHit hit,
             groundCheckDistance,
-            groundLayer
-        );
+            groundLayer))
+        {
+            isGrounded = true;
+            PhysicsMaterial mat = hit.collider.sharedMaterial;
+            isOnIce = mat != null && mat.dynamicFriction < 0.1f;
+        }
+        else
+        {
+            isGrounded = false;
+            isOnIce = false;
+        }
     }
 
     private void HandleJump()
