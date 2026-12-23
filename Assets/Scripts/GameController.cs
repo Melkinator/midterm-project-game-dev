@@ -13,7 +13,7 @@ public class GameController : MonoBehaviour
 
     [Header("Level Management")]
     [SerializeField] private int currentLevel = 1;
-    [SerializeField] private int totalLevels = 2;
+    [SerializeField] private int totalLevels = 3;
 
     private float elapsedTime = 0f;
 
