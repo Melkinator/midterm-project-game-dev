@@ -10,10 +10,12 @@ public class GameController : MonoBehaviour
     [Header("Win Screen UI")]
     [SerializeField] private GameObject winPanel;
     [SerializeField] private TMP_Text finalTimeText;
+    [SerializeField] private TMP_Text levelCoinsText;
+    [SerializeField] private TMP_Text totalCoinsText;
 
     [Header("Level Management")]
     [SerializeField] private int currentLevel = 1;
-    [SerializeField] private int totalLevels = 3;
+    [SerializeField] private int totalLevels = 4;
 
     private float elapsedTime = 0f;
 
@@ -68,7 +70,6 @@ public class GameController : MonoBehaviour
         }
     }
 
-
     private void FinishGame()
     {
         gameFinished = true;
@@ -80,6 +81,18 @@ public class GameController : MonoBehaviour
         string finalTime = FormatTime(elapsedTime);
 
         finalTimeText.text = "Your Time: " + finalTime;
+
+        // Bank collected coins
+        CoinManager.Instance.BankCoins();
+
+        // Display coin rewards
+        levelCoinsText.text =
+            "Coins Collected: " +
+            CoinManager.Instance.GetCurrentCoins();
+
+        totalCoinsText.text =
+            "Total Coins: " +
+            CoinManager.Instance.GetTotalCoins();
 
         // Show win screen
         winPanel.SetActive(true);
@@ -135,6 +148,7 @@ public class GameController : MonoBehaviour
 
         SceneManager.LoadScene("MainMenu");
     }
+
     public void QuitGame()
     {
         Time.timeScale = 1f;
