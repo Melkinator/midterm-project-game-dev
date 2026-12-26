@@ -6835,7 +6835,7 @@ MonoBehaviour:
   winPanel: {fileID: 545596832}
   finalTimeText: {fileID: 1697848854}
   currentLevel: 3
-  totalLevels: 3
+  totalLevels: 4
 --- !u!1 &709961469 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 2186164526041931453, guid: f3e32ecb9bd57bc40ba45c6c55989484, type: 3}

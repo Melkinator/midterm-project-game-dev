@@ -18,6 +18,9 @@ EditorBuildSettings:
     path: Assets/POLY STYLE - Platformer Starter Pack/Platformer Starter Pack_URP/Scene/Level3.unity
     guid: d0316326948861c47beff37e422749f3
   - enabled: 1
+    path: Assets/POLY STYLE - Platformer Starter Pack/Platformer Starter Pack_URP/Scene/Level4.unity
+    guid: 83055f1b83bd5a643bd1e55e975a1a47
+  - enabled: 1
     path: Assets/POLY STYLE - Platformer Starter Pack/Platformer Starter Pack_URP/Scene/GameOver.unity
     guid: 319fe5e21042c284dbd8bd48e225433e
   m_configObjects:

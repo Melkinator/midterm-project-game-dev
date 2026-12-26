@@ -1974,6 +1974,9 @@ MonoBehaviour:
   groundLayer:
     serializedVersion: 2
     m_Bits: 1
+  iceAcceleration: 1.6
+  iceCoastDrag: 0.42
+  iceMaxSpeedMultiplier: 1.35
   cameraTransform: {fileID: 1263811087}
 --- !u!136 &701281300
 CapsuleCollider:
@@ -2044,7 +2047,7 @@ MonoBehaviour:
   winPanel: {fileID: 545596832}
   finalTimeText: {fileID: 1697848854}
   currentLevel: 1
-  totalLevels: 3
+  totalLevels: 4
 --- !u!1 &762087170 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 3218890848699395280, guid: 74e8e1c76d258bc4c9f071738ea495aa, type: 3}
