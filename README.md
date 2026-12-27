@@ -53,7 +53,7 @@ To build for Windows x86_64, keep these scenes in Build Settings, in order: `Mai
 | Nhean Omra | Map layout, level design, Map 2, documentation |
 | Ngoun Sovichet | Project setup, player controller, camera, menus, timer, level unlocking, coins |
 | Bouy Dara | Hazards, Game Over, knockback, Levels 3 and 4 |
-| Chey Naryvaty | Chicken guy player and animation, music and sound effects, first coins, project management |
+| Chey Naryvety | Chicken guy player and animation, music and sound effects, first coins, project management |
 
 ## Credits
 
