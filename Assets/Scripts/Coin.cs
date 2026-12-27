@@ -7,8 +7,9 @@ public class Coin : MonoBehaviour
         if (other.CompareTag("Player"))
         {
             CoinManager.Instance.AddCoin(1);
+            AudioManager.PlayCoin();
 
             Destroy(gameObject);
         }
     }
-}
+}
